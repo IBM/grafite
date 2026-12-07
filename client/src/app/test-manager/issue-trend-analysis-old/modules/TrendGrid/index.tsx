@@ -227,7 +227,8 @@ const TrendGrid = ({ tests }: Props) => {
         if (newReports.length > 0) {
           fetchSelectedReports(newReports, true);
         }
-        return existingReports;
+        // keep the same reference when nothing was deselected; a new array retriggers the refresh() effect and loops
+        return existingReports.length === prev.length ? prev : existingReports;
       });
     }
   }, [runIds, reportLoading, addToastMsg, fetchSelectedReports]);
